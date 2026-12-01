@@ -1,0 +1,21 @@
+{
+  "title": "Infrastructure Overview (starter)",
+  "tags": ["zabbix", "supervision"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "1m",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "text",
+      "title": "About",
+      "gridPos": { "h": 4, "w": 24, "x": 0, "y": 0 },
+      "options": {
+        "mode": "markdown",
+        "content": "Starter dashboard. Add Zabbix queries for host availability, CPU, memory and disk panels."
+      }
+    }
+  ]
+}
