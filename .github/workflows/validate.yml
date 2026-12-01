@@ -1,0 +1,21 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate dashboard JSON
+        run: |
+          for f in dashboards/*.json; do
+            jq -e '.title and .uid and (.panels | length > 0)' "$f" > /dev/null || { echo "Invalid: $f"; exit 1; }
+          done
+      - name: Check unique dashboard UIDs
+        run: |
+          dups=$(jq -r '.uid' dashboards/*.json | sort | uniq -d)
+          if [ -n "$dups" ]; then echo "Duplicate uid: $dups"; exit 1; fi
